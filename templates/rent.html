@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Rent increase check · LeaseLens{% endblock %}
+{% block main %}
+<div class="wrap block">
+  <h1 class="h1-sm">Check a rent increase</h1>
+  <p class="muted">In Ontario a landlord generally must give at least <b>90 days’ written notice</b> on the approved form, and at least <b>12 months</b> must have passed since you moved in or since the last increase. Enter three dates to see the earliest start date. This uses plain date arithmetic, with no AI.</p>
+  <div class="two">
+    <div>
+      <form method="get" action="{{ url_for('rent') }}" class="card form">
+        <label for="last" class="lab">Date you moved in, or your last increase</label>
+        <input id="last" class="field" type="date" name="last" value="{{ last.isoformat() }}" required>
+        <label for="notice" class="lab">Date you received the notice</label>
+        <input id="notice" class="field" type="date" name="notice" value="{{ notice.isoformat() }}" required>
+        <label for="start" class="lab">Date the landlord wants the increase to start</label>
+        <input id="start" class="field" type="date" name="start" value="{{ start.isoformat() }}" required>
+        <details class="more"><summary>Optional: see the new rent</summary>
+          <label for="rent" class="lab">Current monthly rent ($)</label><input id="rent" class="field" type="number" min="0" step="0.01" name="rent" value="{{ calc.cur if calc else '' }}">
+          <label for="pct" class="lab">Increase to test (%)</label><input id="pct" class="field" type="number" min="0" step="0.1" name="pct" value="{{ calc.pct if calc else '' }}">
+        </details>
+        <div class="row"><button class="btn" type="submit">Check dates</button></div>
+      </form>
+    </div>
+    <aside class="side">{{ m.why('rent_calc') }}</aside>
+  </div>
+  {% if submitted %}
+  <section class="results">
+    <div class="tiles">
+      <div class="tile tile-hi"><div class="tl">Earliest allowed start</div><div class="tn">{{ res.earliest.strftime('%b %d, %Y') }}</div><div class="td">set by: {{ res.binding_rule }}</div></div>
+      <div class="tile"><div class="tl">12 months after move-in / last increase</div><div class="tn">{{ res.after_12_months.strftime('%b %d, %Y') }}</div></div>
+      <div class="tile"><div class="tl">90 days after the notice</div><div class="tn">{{ res.after_notice.strftime('%b %d, %Y') }}</div></div>
+    </div>
+    {% if res.ok %}
+      <div class="result result-ok" role="status"><b>The start date is not earlier than the earliest allowed date.</b> That covers timing only. The notice must also be on the approved form and the amount must follow the rules.</div>
+    {% else %}
+      <div class="result result-bad" role="status"><b>This start date looks too early by {{ res.days_early }} days.</b> The increase should not start before {{ res.earliest.strftime('%b %d, %Y') }}. You can ask the landlord to correct it, or contact the Landlord and Tenant Board.</div>
+    {% endif %}
+    {% if calc %}<p class="notice">A {{ calc.pct }}% increase on ${{ '%.2f'|format(calc.cur) }} would be <b>${{ '%.2f'|format(calc.new) }}</b> per month. The percentage a landlord may charge is set each year, so check the official page below.</p>{% endif %}
+  </section>
+  {% endif %}
+  <div class="official"><div class="official-h">Read the official guidance</div>
+    <ul class="chips"><li><a class="chip" href="https://ontario.ca/page/residential-rent-increases" target="_blank" rel="noopener noreferrer">Residential rent increases (ontario.ca)<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a class="chip" href="https://files.ontario.ca/standard_lease_guide_-_english/Standard%20Lease%20Guide%20-%20ENGLISH.PDF" target="_blank" rel="noopener noreferrer">Standard lease guide (PDF)<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></li></ul>
+    <p class="small muted">Some units are exempt from parts of the rent rules, and the yearly guideline percentage changes. Check the official page. General information, not legal advice.</p></div>
+</div>
+{% endblock %}

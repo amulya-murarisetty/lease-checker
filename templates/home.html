@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block main %}
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">For people new to renting in Ontario</p>
+    <h1>Know your renting rights before you sign.</h1>
+    <p class="lead">Plain-language rules about landlords, rent and leases. Every rule links to the official Ontario page, so you can check it yourself.</p>
+    <form class="askbar" action="{{ url_for('ask_page') }}" method="get" role="search">
+      <label for="hq" class="sr">Ask a question about renting in Ontario</label>
+      <input id="hq" class="field field-lg" name="q" maxlength="500" placeholder="e.g. Can my landlord come in without telling me?" autocomplete="off">
+      <button class="btn btn-lg" type="submit">Ask</button>
+    </form>
+    <ul class="try">{% for s in suggested[:3] %}<li><a href="{{ url_for('ask_page', q=s) }}">{{ s }}</a></li>{% endfor %}</ul>
+  </div>
+  <aside class="hero-card" aria-label="How we keep answers honest">
+    <h2>How we keep it honest</h2>
+    <ul class="ticks">
+      <li><b>A source for every answer.</b> No source, no answer.</li>
+      <li><b>We say “I don’t know”</b> and point you to a person.</li>
+      <li><b>Nothing you paste is saved.</b> Only problems you report are kept.</li>
+      <li><b>Test results are public.</b> <a href="{{ url_for('quality') }}">See how often it fails.</a></li>
+    </ul>
+  </aside>
+</div></section>
+
+<section class="wrap block" id="tools" aria-labelledby="tools-h">
+  <h2 id="tools-h">What would you like to do?</h2>
+  <div class="grid3">
+    <a class="tool" href="{{ url_for('ask_page') }}"><h3>Ask a question</h3><p>Type a question in your own words and get a short answer with its source.</p><span class="go">Open →</span></a>
+    <a class="tool" href="{{ url_for('lease') }}"><h3>Check a lease</h3><p>Paste or upload a lease. We show which clauses touch a tenant-rights rule.</p><span class="go">Open →</span></a>
+    <a class="tool" href="{{ url_for('rent') }}"><h3>Check a rent increase</h3><p>Enter three dates and see the earliest date a rent increase can start.</p><span class="go">Open →</span></a>
+  </div>
+</section>
+
+<section class="wrap block" id="rights" aria-labelledby="rights-h">
+  <div class="sec-head"><div><h2 id="rights-h">Your rights at a glance</h2>
+    <p class="muted">Eleven topics. Open one to read the rule and the official pages behind it.</p></div></div>
+  <div class="grid3">
+  {% for t in topics %}
+    <a class="card topic" href="{{ url_for('rights', rid=t.id) }}">
+      <span class="tag">{{ t.category }}</span>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.summary }}</p>
+      <span class="go">Read the rule and sources →</span>
+    </a>
+  {% endfor %}
+  </div>
+  {{ m.why('topics') }}
+</section>
+
+<section class="wrap block" id="help" aria-labelledby="help-h">
+  <h2 id="help-h">Need to talk to a person?</h2>
+  <div class="grid3">
+    <div class="card"><h3>Landlord and Tenant Board</h3><p class="muted small">Ontario’s tribunal for rental disputes.</p><p class="big">{{ LTB.phone }}</p><p class="small">Toll-free {{ LTB.toll }}<br>{{ LTB.email }}</p></div>
+    <div class="card"><h3>Community legal clinics</h3><p class="small">Free legal help may be available if you have a low income. The Board or Community Legal Education Ontario (cleo.on.ca) can tell you how to find your local clinic.</p></div>
+    <div class="card"><h3>Not sure if we can help?</h3><p class="small">This site covers eleven rental topics. For anything else, such as evictions or disputes already under way, speak to the Board or a legal clinic first.</p></div>
+  </div>
+  {{ m.why('help') }}
+</section>
+{% endblock %}

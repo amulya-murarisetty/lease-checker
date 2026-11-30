@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Check a lease · LeaseLens{% endblock %}
+{% block main %}
+<div class="wrap block">
+  <h1 class="h1-sm">Check a lease</h1>
+  <p class="muted">Paste your lease and we’ll show which clauses touch a tenant-rights rule, with the official page for each. <b>Your lease is read in memory and is not saved.</b></p>
+  <div class="two">
+    <div>
+      <form method="post" enctype="multipart/form-data" class="card form" action="{{ url_for('lease') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label for="text" class="lab">Paste your lease (one clause per line works best)</label>
+        <textarea id="text" name="text" class="field area" rows="9" maxlength="60000" placeholder="1. Rent is $1,850 per month...&#10;2. The tenant must pay a damage deposit...">{{ text }}</textarea>
+        <label for="file" class="lab">…or upload a .txt or text-based .pdf</label>
+        <input id="file" class="field" type="file" name="file" accept=".txt,.pdf">
+        <div class="row">
+          <button class="btn" type="submit">Check lease</button>
+          <button class="btn btn-ghost" type="submit" name="use_sample" value="1">Try a fictional sample lease</button>
+        </div>
+        {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+      </form>
+    </div>
+    <aside class="side">{{ m.why('lease_input') }}{{ m.why('lease_tiles') }}{{ m.why('lease_pills') }}</aside>
+  </div>
+
+  {% if results %}
+  <section class="results" aria-labelledby="res-h">
+    <h2 id="res-h">Results{% if sample %} for the sample lease{% endif %}</h2>
+    <div class="tiles">
+      <div class="tile"><div class="tl">Clauses read</div><div class="tn">{{ results|length }}</div></div>
+      <div class="tile"><div class="tl">To review</div><div class="tn tn-ind">{{ n_review }}</div><div class="td">touch a tenant-rights rule</div></div>
+      <div class="tile"><div class="tl">No rule matched</div><div class="tn">{{ n_none }}</div><div class="td">not checked, ask a clinic</div></div>
+    </div>
+    <p class="notice">A flag means a clause is about a topic with a tenant-rights rule. It does not prove the clause is illegal. <b>“No rule matched” does not mean a clause is fine</b>: it means this tool has no rule for it.</p>
+    {% if truncated %}<p class="notice">Only the first 80 clauses were checked.</p>{% endif %}
+    <ol class="clauses">
+    {% for r in results %}
+      <li class="clause">
+        <div class="cl-top"><span class="pill pill-{{ r.color }}">{{ r.label }}{% if r.topic %} · {{ r.topic.title }}{% endif %}</span></div>
+        <p class="cl-text">{{ r.clause }}</p>
+        {% if r.topic %}
+        <details class="more"><summary>Why was this flagged?</summary>
+          <div class="more-body">
+            <p><b>Rule: {{ r.topic.title }}.</b> {{ r.topic.text }}</p>
+            {% if r.ai %}<p><b>AI explanation:</b> {{ r.ai }}</p>{% endif %}
+            {{ m.official(r.topic.links, r.topic.confirmed) }}
+            <p class="small"><a href="{{ url_for('rights', rid=r.topic.id) }}">Read the full rule page</a></p>
+            <form method="post" action="{{ url_for('report') }}" class="report-inline">
+              <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="q" value="{{ r.clause[:480] }}"><input type="hidden" name="rule" value="{{ r.topic.id }}">
+              <input class="field" name="note" maxlength="600" placeholder="Was this flag wrong? Tell a reviewer (optional)" aria-label="Tell a reviewer what was wrong">
+              <button class="btn btn-small" type="submit">Send</button>
+            </form>
+          </div>
+        </details>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+    {{ m.why('report') }}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

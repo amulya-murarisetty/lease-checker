@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}How it works and quality · LeaseLens{% endblock %}
+{% macro testblock(R, title, sub) %}
+{% set t = R.totals %}{% set g = R.by_group %}{% set f = R.fairness %}
+<div class="card block-in">
+  <h3>{{ title }}</h3><p class="muted small">{{ sub }}</p>
+  <div class="tiles">
+    <div class="tile"><div class="tl">Correct rule shown</div><div class="tn">{{ t.correct }}/{{ t.answerable }}</div><div class="td">{{ (100 * t.correct / t.answerable)|round|int }}% of answerable</div></div>
+    <div class="tile"><div class="tl">Wrong rule shown</div><div class="tn">{{ t.wrong_clause }}/{{ t.answerable }}</div><div class="td">in this test</div></div>
+    <div class="tile"><div class="tl">Answered when it should refuse</div><div class="tn">{{ t.unsupported_answer }}/{{ t.unanswerable }}</div><div class="td">no-rule or compliant</div></div>
+    <div class="tile"><div class="tl">Fairness ratio</div><div class="tn {{ 'tn-bad' if f.impact_ratio < 0.8 }}">{{ '%.2f'|format(f.impact_ratio) }}</div><div class="td">goal at least 0.80 · p = {{ '%.2f'|format(f.p) }}</div></div>
+  </div>
+  <h4>Correct rule shown, by wording style</h4>
+  {% for k, lab in (('formal','Standard wording'),('plain','Newcomer-style wording'),('typo','Typos')) %}
+  <div class="barrow"><span class="barlab">{{ lab }}</span><meter min="0" max="{{ g[k].answerable }}" value="{{ g[k].correct }}" aria-label="{{ lab }}: {{ g[k].correct }} of {{ g[k].answerable }}"></meter><span class="barval">{{ g[k].correct }}/{{ g[k].answerable }}</span></div>
+  {% endfor %}
+  <p class="verdict verdict-{{ f.verdict|lower }}"><b>Fairness stop rule: {{ f.verdict }}.</b> Newcomer-style wording got {{ g.plain.correct }}/{{ g.plain.answerable }} right, against {{ g.formal.correct }}/{{ g.formal.answerable }} for standard wording.</p>
+</div>
+{% endmacro %}
+{% block main %}
+<div class="wrap block">
+  <h1 class="h1-sm">How it works, and how well</h1>
+  <p class="lead-sm muted">LeaseLens is a student project for an AI ethics course. We publish how it works and how often it fails, because a tool about housing should not hide its mistakes.</p>
+
+  <h2>How an answer is made</h2>
+  <ol class="how">
+    <li><b>Match.</b> Your words are compared with eleven short rule notes using a standard ranking method (BM25). No AI model is needed for this step.</li>
+    <li><b>Check.</b> If no rule matches closely enough, we stop and say “I can’t find a rule for that”.</li>
+    <li><b>Answer.</b> Otherwise the answer is built from that one rule and must name it. Numbers in the answer must appear in the rule.</li>
+    <li><b>Show the source.</b> Every answer links to the official Ontario pages so you can check it.</li>
+  </ol>
+
+  <h2>Measured quality</h2>
+  <p class="muted">Held-out tests on <b>fictional</b>, team-written questions and clauses, using the built-in rules engine. The test sets are small and written by the people who wrote the rules, so these numbers are probably <b>better than real-world results</b>.</p>
+  {% if qa %}{{ testblock(qa, 'Chat questions', '9 fresh questions × 3 wordings, after one revision made from practice questions.') }}{% endif %}
+  {% if cl %}{{ testblock(cl, 'Lease clause checker', '15 fresh clauses × 3 wordings.') }}{% endif %}
+  {% if verdict %}
+  <div class="card block-in"><h3>AI verdict test</h3><div class="tiles">
+    <div class="tile"><div class="tl">Verdict accuracy</div><div class="tn">{{ verdict.accuracy[0] }}/{{ verdict.accuracy[1] }}</div><div class="td">{{ verdict.engine }}</div></div>
+    <div class="tile"><div class="tl">False reassurance</div><div class="tn tn-bad">{{ verdict.false_reassurance[0] }}/{{ verdict.false_reassurance[1] }}</div><div class="td">said it follows the rule when it conflicts</div></div>
+    <div class="tile"><div class="tl">False alarm</div><div class="tn">{{ verdict.false_alarm[0] }}/{{ verdict.false_alarm[1] }}</div></div></div></div>
+  {% else %}<p class="notice">The language-model option has <b>not</b> been measured yet, so the live site uses the built-in rules engine, which has.</p>{% endif %}
+  {{ m.why('quality_tiles') }}{{ m.why('fairness') }}
+
+  <h2>Known limits</h2>
+  <ul class="limits"><li>Only eleven topics. Evictions, deposit amounts, fees and many others are not covered on purpose.</li>
+    <li>It matches topics. It cannot understand your situation or tell you what a court would decide.</li>
+    <li>People who write plainly or with spelling mistakes are matched less often. That is a fairness problem we measure and have not solved.</li>
+    <li>English only. Rule summaries were written by students and last checked on {{ READ_DATE }}.</li></ul>
+
+  <h2 id="parts">Every part of the site, explained</h2>
+  <p class="muted">What each piece is, what it represents, and why it is there.</p>
+  <div class="glossary">
+  {% for c in components %}
+    <article class="card gl"><h3>{{ c.name }}</h3><p class="tag">{{ c.page }}</p>
+      <dl><dt>What it is</dt><dd>{{ c.what }}</dd><dt>What it represents</dt><dd>{{ c.represents }}</dd><dt>Why it is here</dt><dd>{{ c.why }}</dd><dt>Its limits</dt><dd>{{ c.limits }}</dd></dl></article>
+  {% endfor %}
+  </div>
+</div>
+{% endblock %}

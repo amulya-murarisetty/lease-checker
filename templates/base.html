@@ -1,0 +1,36 @@
+{% import "_m.html" as m %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}LeaseLens · Renting in Ontario, explained{% endblock %}</title>
+<meta name="description" content="{% block desc %}Plain-language Ontario tenant rules, each linked to the official source. Ask a question, check a lease, check a rent increase date.{% endblock %}">
+<meta name="csrf" content="{{ csrf }}">
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="mark" aria-hidden="true"></span>LeaseLens</a>
+  <nav aria-label="Main" class="nav">
+    <a href="{{ url_for('home') }}#rights" {% if nav_path.startswith('/rights') %}aria-current="page"{% endif %}>Your rights</a>
+    <a href="{{ url_for('ask_page') }}" {% if nav_path == '/ask' %}aria-current="page"{% endif %}>Ask a question</a>
+    <a href="{{ url_for('lease') }}" {% if nav_path == '/lease' %}aria-current="page"{% endif %}>Check a lease</a>
+    <a href="{{ url_for('rent') }}" {% if nav_path == '/rent' %}aria-current="page"{% endif %}>Rent increase</a>
+    <a href="{{ url_for('quality') }}" {% if nav_path == '/quality' %}aria-current="page"{% endif %}>How it works</a>
+  </nav>
+  <a class="btn btn-ghost help-btn" href="{{ url_for('home') }}#help">Get help</a>
+</div></header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer class="foot"><div class="wrap foot-grid">
+  <div><div class="brand"><span class="mark" aria-hidden="true"></span>LeaseLens</div>
+    <p class="muted small">General information about renting in Ontario. It is <b>not legal advice</b> and it cannot see your situation. Rule summaries were written by students from official guidance and last checked on {{ READ_DATE }}.</p></div>
+  <div><h2 class="foot-h">Official sources</h2><ul class="plain small">
+    <li><a href="https://ontario.ca/page/guide-ontarios-standard-lease" target="_blank" rel="noopener noreferrer">Guide to Ontario's standard lease</a></li>
+    <li><a href="https://ontario.ca/page/residential-rent-increases" target="_blank" rel="noopener noreferrer">Residential rent increases</a></li>
+    <li><a href="https://www.ontario.ca/laws/statute/06r17" target="_blank" rel="noopener noreferrer">Residential Tenancies Act, 2006</a></li></ul></div>
+  <div><h2 class="foot-h">Need a person?</h2><p class="small">Landlord and Tenant Board<br><b>{{ LTB.phone }}</b> · toll-free {{ LTB.toll }}<br>{{ LTB.email }}</p>
+    <p class="small"><a href="{{ url_for('privacy') }}">Privacy</a> · <a href="{{ url_for('quality') }}">How it works and quality</a></p></div>
+</div></footer>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body></html>

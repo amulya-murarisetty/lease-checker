@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}{{ t.title }} · LeaseLens{% endblock %}
+{% block main %}
+<div class="wrap narrow block">
+  <p class="crumb"><a href="{{ url_for('home') }}#rights">Your rights</a> / {{ t.category }}</p>
+  <h1 class="h1-sm">{{ t.title }}</h1>
+  <div class="card prose">
+    <h2 class="h-sm">The rule in plain language</h2>
+    <p class="big-text">{{ t.text }}</p>
+    <h2 class="h-sm">What the official guide adds</h2>
+    <p>{{ t.detail }}</p>
+    <p class="muted small">Our summary of: {{ t.source }}.</p>
+    <p>{% if t.confirmed %}<span class="badge badge-ok">Checked against the official standard lease guide</span>{% else %}<span class="badge badge-warn">Not yet confirmed from the official guide</span>{% endif %}</p>
+    {{ m.why('checked_badge') }}
+  </div>
+  {{ m.official(t.links, t.confirmed) }}
+  {{ m.why('official_links') }}
+  <div class="cta"><div><b>Have a question about this?</b><br><span class="muted">Ask in your own words.</span></div>
+    <a class="btn" href="{{ url_for('ask_page', q='Tell me about ' ~ t.title|lower) }}">Ask a question</a></div>
+  <h2 class="h-sm">Other topics</h2>
+  <div class="grid3">{% for o in others %}<a class="card topic" href="{{ url_for('rights', rid=o.id) }}"><span class="tag">{{ o.category }}</span><h3>{{ o.title }}</h3><span class="go">Read →</span></a>{% endfor %}</div>
+  <p class="notice">General information, not legal advice. If something here looks wrong, <a href="{{ url_for('ask_page') }}">tell us</a> or check the official page.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Ask a question · LeaseLens{% endblock %}
+{% block main %}
+<div class="wrap block">
+  <h1 class="h1-sm">Ask a question</h1>
+  <p class="muted">Ask in your own words. I answer only from the eleven rules on this site and show where each answer comes from. If I don’t have a rule, I’ll say so.</p>
+  <div class="chat-layout">
+    <section class="chat card" aria-label="Chat" data-prefill="{{ prefill }}">
+      <div id="log" class="log" role="log" aria-live="polite">
+        <div class="msg bot"><div class="bubble">Hi! Ask me about entry, rent increases, deposits, pets, subletting or ending a lease. I give general information, not legal advice.</div></div>
+      </div>
+      <div class="suggest" id="suggest">
+        <div class="small muted">Try one of these</div>
+        <ul class="chips">{% for s in suggested %}<li><button type="button" class="chip chip-btn" data-q="{{ s }}">{{ s }}</button></li>{% endfor %}</ul>
+      </div>
+      <form id="askform" class="composer" autocomplete="off">
+        <label for="q" class="sr">Your question</label>
+        <input id="q" class="field field-lg" maxlength="500" placeholder="Type your question…" required>
+        <button class="btn btn-lg" type="submit">Send</button>
+      </form>
+      <p class="small muted center">Information only, not legal advice. <span id="status"></span></p>
+    </section>
+    <aside class="side">
+      <div class="card"><h2 class="h-sm">How answers work</h2>
+        <ol class="steps small"><li>Your question is matched against our eleven rule notes.</li><li>If no rule is a close match, I say I can’t help and give you the Board’s contact details.</li><li>If one is, the answer is based on that rule only, with links to the official pages.</li></ol></div>
+      {{ m.why('chat') }}{{ m.why('suggested') }}{{ m.why('answer_card') }}{{ m.why('abstain') }}{{ m.why('report') }}
+    </aside>
+  </div>
+</div>
+<template id="tpl-report">
+  <details class="report"><summary>Wrong or unhelpful? Tell a reviewer</summary>
+    <form class="report-form"><input class="field" name="note" maxlength="600" placeholder="What was wrong? (optional)" aria-label="What was wrong?"><button class="btn btn-small" type="submit">Send to a reviewer</button></form>
+  </details>
+</template>
+{% endblock %}

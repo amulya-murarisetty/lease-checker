@@ -1,0 +1,31 @@
+{% macro why(cid) %}{% set c = comp(cid) %}
+<details class="why"><summary><span class="why-i" aria-hidden="true">?</span> Why is this here?</summary>
+  <dl>
+    <dt>What it is</dt><dd>{{ c.what }}</dd>
+    <dt>What it represents</dt><dd>{{ c.represents }}</dd>
+    <dt>Why we included it</dt><dd>{{ c.why }}</dd>
+    <dt>Its limits</dt><dd>{{ c.limits }}</dd>
+  </dl>
+</details>{% endmacro %}
+
+{% macro official(links, confirmed=True) %}
+<div class="official">
+  <div class="official-h">Read the official guidance</div>
+  <ul class="chips">
+  {% for l in links %}
+    <li><a class="chip" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+      <span class="st st-{{ l.status }}">{{ 'we read this page' if l.status == 'read' else 'seen in official search results' }}</span></li>
+  {% endfor %}
+  </ul>
+  {% if not confirmed %}<p class="muted small">We could not confirm this rule's details from the official standard lease guide. Please read the page above or ask the Landlord and Tenant Board.</p>{% endif %}
+</div>{% endmacro %}
+
+{% macro reportform(q, rid) %}
+<details class="report"><summary>Wrong or unhelpful? Tell a reviewer</summary>
+  <form method="post" action="{{ url_for('report') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="rule" value="{{ rid or '' }}">
+    <label for="n-{{ loop_id|default('x') }}" class="sr">What was wrong?</label>
+    <input class="field" name="note" maxlength="600" placeholder="What was wrong? (optional)">
+    <button class="btn btn-small" type="submit">Send to a reviewer</button>
+  </form>
+</details>{% endmacro %}

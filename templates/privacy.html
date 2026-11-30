@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% import "_m.html" as m %}
+{% block title %}Privacy · LeaseLens{% endblock %}
+{% block main %}
+<div class="wrap narrow block prose">
+  <h1 class="h1-sm">Privacy</h1>
+  <h2 class="h-sm">What we do not keep</h2>
+  <ul><li>Leases you paste or upload are read in memory to produce the results page. They are not written to disk or to a database.</li>
+  <li>Questions you type in the chat are answered and not stored.</li>
+  <li>We do not ask for your name, email or address, and we do not use advertising or tracking scripts.</li></ul>
+  <h2 class="h-sm">What we do keep</h2>
+  <ul><li>If you press “Send to a reviewer”, we save the text of that one question or clause, the rule it was matched to, any note you typed, and the time. A reviewer reads it so we can fix mistakes. Please do not include names or addresses.</li>
+  <li>Your browser holds a small cookie so forms stay secure. It does not identify you.</li></ul>
+  <h2 class="h-sm">If a language-model service is switched on</h2>
+  <p>This site can optionally use a language model to word explanations. If the people running the site turn on a cloud model (Claude), the matched rule notes and the clause or question are sent to that service to write the explanation. By default the site uses its built-in rules engine, which sends nothing anywhere.</p>
+  <h2 class="h-sm">Not legal advice</h2>
+  <p>LeaseLens is a student project that gives general information. It does not know your situation and it can be wrong. For advice, contact the Landlord and Tenant Board ({{ LTB.phone }}) or a community legal clinic.</p>
+  {{ m.why('privacy') }}
+</div>
+{% endblock %}
