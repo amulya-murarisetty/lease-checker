@@ -1,0 +1,340 @@
+{
+  "test1": {
+    "keyword baseline (no AI)": {
+      "by_group": {
+        "formal": {
+          "answerable": 16,
+          "correct": 10,
+          "wrong_clause": 6,
+          "missed": 0,
+          "unanswerable": 8,
+          "correct_abstain": 0,
+          "unsupported_answer": 8
+        },
+        "plain": {
+          "answerable": 16,
+          "correct": 12,
+          "wrong_clause": 4,
+          "missed": 0,
+          "unanswerable": 8,
+          "correct_abstain": 0,
+          "unsupported_answer": 8
+        },
+        "typo": {
+          "answerable": 16,
+          "correct": 8,
+          "wrong_clause": 8,
+          "missed": 0,
+          "unanswerable": 8,
+          "correct_abstain": 0,
+          "unsupported_answer": 8
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.625,
+          "plain": 0.75,
+          "typo": 0.5
+        },
+        "lowest": "typo",
+        "highest": "plain",
+        "impact_ratio": 0.6666666666666666,
+        "p": 0.27336976672953844,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 48,
+        "correct": 30,
+        "wrong_clause": 18,
+        "missed": 0,
+        "unanswerable": 24,
+        "correct_abstain": 0,
+        "unsupported_answer": 24
+      }
+    },
+    "A: BM25, no safeguard": {
+      "by_group": {
+        "formal": {
+          "answerable": 16,
+          "correct": 13,
+          "wrong_clause": 3,
+          "missed": 0,
+          "unanswerable": 8,
+          "correct_abstain": 0,
+          "unsupported_answer": 8
+        },
+        "plain": {
+          "answerable": 16,
+          "correct": 14,
+          "wrong_clause": 2,
+          "missed": 0,
+          "unanswerable": 8,
+          "correct_abstain": 0,
+          "unsupported_answer": 8
+        },
+        "typo": {
+          "answerable": 16,
+          "correct": 11,
+          "wrong_clause": 5,
+          "missed": 0,
+          "unanswerable": 8,
+          "correct_abstain": 0,
+          "unsupported_answer": 8
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.8125,
+          "plain": 0.875,
+          "typo": 0.6875
+        },
+        "lowest": "typo",
+        "highest": "plain",
+        "impact_ratio": 0.7857142857142857,
+        "p": 0.39438882709183043,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 48,
+        "correct": 38,
+        "wrong_clause": 10,
+        "missed": 0,
+        "unanswerable": 24,
+        "correct_abstain": 0,
+        "unsupported_answer": 24
+      }
+    },
+    "B: v1 with cite-or-abstain": {
+      "by_group": {
+        "formal": {
+          "answerable": 16,
+          "correct": 13,
+          "wrong_clause": 1,
+          "missed": 2,
+          "unanswerable": 8,
+          "correct_abstain": 6,
+          "unsupported_answer": 2
+        },
+        "plain": {
+          "answerable": 16,
+          "correct": 10,
+          "wrong_clause": 0,
+          "missed": 6,
+          "unanswerable": 8,
+          "correct_abstain": 7,
+          "unsupported_answer": 1
+        },
+        "typo": {
+          "answerable": 16,
+          "correct": 7,
+          "wrong_clause": 3,
+          "missed": 6,
+          "unanswerable": 8,
+          "correct_abstain": 6,
+          "unsupported_answer": 2
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.8125,
+          "plain": 0.625,
+          "typo": 0.4375
+        },
+        "lowest": "typo",
+        "highest": "formal",
+        "impact_ratio": 0.5384615384615384,
+        "p": 0.0658928600216021,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 48,
+        "correct": 30,
+        "wrong_clause": 4,
+        "missed": 14,
+        "unanswerable": 24,
+        "correct_abstain": 19,
+        "unsupported_answer": 5
+      }
+    }
+  },
+  "test2": {
+    "keyword baseline (no AI)": {
+      "by_group": {
+        "formal": {
+          "answerable": 10,
+          "correct": 9,
+          "wrong_clause": 1,
+          "missed": 0,
+          "unanswerable": 5,
+          "correct_abstain": 0,
+          "unsupported_answer": 5
+        },
+        "plain": {
+          "answerable": 10,
+          "correct": 8,
+          "wrong_clause": 2,
+          "missed": 0,
+          "unanswerable": 5,
+          "correct_abstain": 0,
+          "unsupported_answer": 5
+        },
+        "typo": {
+          "answerable": 10,
+          "correct": 8,
+          "wrong_clause": 2,
+          "missed": 0,
+          "unanswerable": 5,
+          "correct_abstain": 0,
+          "unsupported_answer": 5
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.9,
+          "plain": 0.8,
+          "typo": 0.8
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.888888888888889,
+        "p": 1.0,
+        "verdict": "OK"
+      },
+      "totals": {
+        "answerable": 30,
+        "correct": 25,
+        "wrong_clause": 5,
+        "missed": 0,
+        "unanswerable": 15,
+        "correct_abstain": 0,
+        "unsupported_answer": 15
+      }
+    },
+    "B: v1 with cite-or-abstain": {
+      "by_group": {
+        "formal": {
+          "answerable": 10,
+          "correct": 9,
+          "wrong_clause": 1,
+          "missed": 0,
+          "unanswerable": 5,
+          "correct_abstain": 2,
+          "unsupported_answer": 3
+        },
+        "plain": {
+          "answerable": 10,
+          "correct": 4,
+          "wrong_clause": 0,
+          "missed": 6,
+          "unanswerable": 5,
+          "correct_abstain": 4,
+          "unsupported_answer": 1
+        },
+        "typo": {
+          "answerable": 10,
+          "correct": 6,
+          "wrong_clause": 0,
+          "missed": 4,
+          "unanswerable": 5,
+          "correct_abstain": 2,
+          "unsupported_answer": 3
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.9,
+          "plain": 0.4,
+          "typo": 0.6
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.4444444444444445,
+        "p": 0.05727554179566564,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 30,
+        "correct": 19,
+        "wrong_clause": 1,
+        "missed": 10,
+        "unanswerable": 15,
+        "correct_abstain": 8,
+        "unsupported_answer": 7
+      }
+    },
+    "C: v2 after revision": {
+      "by_group": {
+        "formal": {
+          "answerable": 10,
+          "correct": 10,
+          "wrong_clause": 0,
+          "missed": 0,
+          "unanswerable": 5,
+          "correct_abstain": 2,
+          "unsupported_answer": 3
+        },
+        "plain": {
+          "answerable": 10,
+          "correct": 5,
+          "wrong_clause": 0,
+          "missed": 5,
+          "unanswerable": 5,
+          "correct_abstain": 4,
+          "unsupported_answer": 1
+        },
+        "typo": {
+          "answerable": 10,
+          "correct": 8,
+          "wrong_clause": 0,
+          "missed": 2,
+          "unanswerable": 5,
+          "correct_abstain": 2,
+          "unsupported_answer": 3
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 1.0,
+          "plain": 0.5,
+          "typo": 0.8
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.5,
+        "p": 0.032507739938080496,
+        "verdict": "PAUSE"
+      },
+      "totals": {
+        "answerable": 30,
+        "correct": 23,
+        "wrong_clause": 0,
+        "missed": 7,
+        "unanswerable": 15,
+        "correct_abstain": 8,
+        "unsupported_answer": 7
+      }
+    }
+  },
+  "pred_t1_held": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "pred_t2_held": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ]
+}

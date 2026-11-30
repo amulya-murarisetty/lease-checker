@@ -1,0 +1,7 @@
+flask>=3.0
+gunicorn>=22.0
+pypdf
+pytest
+reportlab
+# optional, only for the paid Claude provider:
+# anthropic

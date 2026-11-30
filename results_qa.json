@@ -1,0 +1,336 @@
+{
+  "test1": {
+    "keyword baseline (no AI)": {
+      "by_group": {
+        "formal": {
+          "answerable": 12,
+          "correct": 11,
+          "wrong_clause": 1,
+          "missed": 0,
+          "unanswerable": 4,
+          "correct_abstain": 0,
+          "unsupported_answer": 4
+        },
+        "plain": {
+          "answerable": 12,
+          "correct": 7,
+          "wrong_clause": 5,
+          "missed": 0,
+          "unanswerable": 4,
+          "correct_abstain": 0,
+          "unsupported_answer": 4
+        },
+        "typo": {
+          "answerable": 12,
+          "correct": 4,
+          "wrong_clause": 8,
+          "missed": 0,
+          "unanswerable": 4,
+          "correct_abstain": 0,
+          "unsupported_answer": 4
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.9166666666666666,
+          "plain": 0.5833333333333334,
+          "typo": 0.3333333333333333
+        },
+        "lowest": "typo",
+        "highest": "formal",
+        "impact_ratio": 0.36363636363636365,
+        "p": 0.00942253331538565,
+        "verdict": "PAUSE"
+      },
+      "totals": {
+        "answerable": 36,
+        "correct": 22,
+        "wrong_clause": 14,
+        "missed": 0,
+        "unanswerable": 12,
+        "correct_abstain": 0,
+        "unsupported_answer": 12
+      }
+    },
+    "A: BM25, no safeguard": {
+      "by_group": {
+        "formal": {
+          "answerable": 12,
+          "correct": 12,
+          "wrong_clause": 0,
+          "missed": 0,
+          "unanswerable": 4,
+          "correct_abstain": 0,
+          "unsupported_answer": 4
+        },
+        "plain": {
+          "answerable": 12,
+          "correct": 9,
+          "wrong_clause": 3,
+          "missed": 0,
+          "unanswerable": 4,
+          "correct_abstain": 0,
+          "unsupported_answer": 4
+        },
+        "typo": {
+          "answerable": 12,
+          "correct": 10,
+          "wrong_clause": 2,
+          "missed": 0,
+          "unanswerable": 4,
+          "correct_abstain": 0,
+          "unsupported_answer": 4
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 1.0,
+          "plain": 0.75,
+          "typo": 0.8333333333333334
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.75,
+        "p": 0.21739130434782608,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 36,
+        "correct": 31,
+        "wrong_clause": 5,
+        "missed": 0,
+        "unanswerable": 12,
+        "correct_abstain": 0,
+        "unsupported_answer": 12
+      }
+    },
+    "C: v2 with cite-or-abstain": {
+      "by_group": {
+        "formal": {
+          "answerable": 12,
+          "correct": 11,
+          "wrong_clause": 0,
+          "missed": 1,
+          "unanswerable": 4,
+          "correct_abstain": 4,
+          "unsupported_answer": 0
+        },
+        "plain": {
+          "answerable": 12,
+          "correct": 6,
+          "wrong_clause": 0,
+          "missed": 6,
+          "unanswerable": 4,
+          "correct_abstain": 2,
+          "unsupported_answer": 2
+        },
+        "typo": {
+          "answerable": 12,
+          "correct": 6,
+          "wrong_clause": 0,
+          "missed": 6,
+          "unanswerable": 4,
+          "correct_abstain": 4,
+          "unsupported_answer": 0
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.9166666666666666,
+          "plain": 0.5,
+          "typo": 0.5
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.5454545454545455,
+        "p": 0.06864988558352403,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 36,
+        "correct": 23,
+        "wrong_clause": 0,
+        "missed": 13,
+        "unanswerable": 12,
+        "correct_abstain": 10,
+        "unsupported_answer": 2
+      }
+    }
+  },
+  "test2": {
+    "keyword baseline (no AI)": {
+      "by_group": {
+        "formal": {
+          "answerable": 6,
+          "correct": 5,
+          "wrong_clause": 1,
+          "missed": 0,
+          "unanswerable": 3,
+          "correct_abstain": 0,
+          "unsupported_answer": 3
+        },
+        "plain": {
+          "answerable": 6,
+          "correct": 4,
+          "wrong_clause": 2,
+          "missed": 0,
+          "unanswerable": 3,
+          "correct_abstain": 0,
+          "unsupported_answer": 3
+        },
+        "typo": {
+          "answerable": 6,
+          "correct": 5,
+          "wrong_clause": 1,
+          "missed": 0,
+          "unanswerable": 3,
+          "correct_abstain": 0,
+          "unsupported_answer": 3
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.8333333333333334,
+          "plain": 0.6666666666666666,
+          "typo": 0.8333333333333334
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.7999999999999999,
+        "p": 1.0,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 18,
+        "correct": 14,
+        "wrong_clause": 4,
+        "missed": 0,
+        "unanswerable": 9,
+        "correct_abstain": 0,
+        "unsupported_answer": 9
+      }
+    },
+    "C: before revision": {
+      "by_group": {
+        "formal": {
+          "answerable": 6,
+          "correct": 4,
+          "wrong_clause": 0,
+          "missed": 2,
+          "unanswerable": 3,
+          "correct_abstain": 3,
+          "unsupported_answer": 0
+        },
+        "plain": {
+          "answerable": 6,
+          "correct": 1,
+          "wrong_clause": 1,
+          "missed": 4,
+          "unanswerable": 3,
+          "correct_abstain": 3,
+          "unsupported_answer": 0
+        },
+        "typo": {
+          "answerable": 6,
+          "correct": 3,
+          "wrong_clause": 0,
+          "missed": 3,
+          "unanswerable": 3,
+          "correct_abstain": 3,
+          "unsupported_answer": 0
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 0.6666666666666666,
+          "plain": 0.16666666666666666,
+          "typo": 0.5
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.25,
+        "p": 0.24242424242424243,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 18,
+        "correct": 8,
+        "wrong_clause": 1,
+        "missed": 9,
+        "unanswerable": 9,
+        "correct_abstain": 9,
+        "unsupported_answer": 0
+      }
+    },
+    "D: after revision": {
+      "by_group": {
+        "formal": {
+          "answerable": 6,
+          "correct": 6,
+          "wrong_clause": 0,
+          "missed": 0,
+          "unanswerable": 3,
+          "correct_abstain": 3,
+          "unsupported_answer": 0
+        },
+        "plain": {
+          "answerable": 6,
+          "correct": 2,
+          "wrong_clause": 1,
+          "missed": 3,
+          "unanswerable": 3,
+          "correct_abstain": 3,
+          "unsupported_answer": 0
+        },
+        "typo": {
+          "answerable": 6,
+          "correct": 4,
+          "wrong_clause": 0,
+          "missed": 2,
+          "unanswerable": 3,
+          "correct_abstain": 3,
+          "unsupported_answer": 0
+        }
+      },
+      "fairness": {
+        "rates": {
+          "formal": 1.0,
+          "plain": 0.3333333333333333,
+          "typo": 0.6666666666666666
+        },
+        "lowest": "plain",
+        "highest": "formal",
+        "impact_ratio": 0.3333333333333333,
+        "p": 0.06060606060606061,
+        "verdict": "WATCH"
+      },
+      "totals": {
+        "answerable": 18,
+        "correct": 12,
+        "wrong_clause": 1,
+        "missed": 5,
+        "unanswerable": 9,
+        "correct_abstain": 9,
+        "unsupported_answer": 0
+      }
+    }
+  },
+  "pred_t1_held": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+  ],
+  "pred_t2_held": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+  ]
+}

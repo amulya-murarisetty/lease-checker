@@ -1,0 +1,10 @@
+## What Test 2 showed (written by hand AFTER looking at the run)
+
+- 4 of 9 Test 2 predictions missed (#4, #5, #6, #7). The formal group reached 10/10, above the 90% ceiling we predicted; the impact ratio was 0.50, not borderline; there were no wrong-rule answers; and the plain keyword baseline (no AI) answered MORE problem clauses correctly than C (25/30 vs 23/30). Misses are kept.
+- The revision helped problem clauses (C 23/30 vs B 19/30) but did NOT improve refusal: unsupported flags on no-rule clauses are 7/15 for both B and C.
+- The fairness stop rule says **PAUSE**: plain-wording clauses were handled correctly 5/10 vs 10/10 for formal wording (Fisher exact p = 0.03). All plain-wording failures are abstentions ("missed"), not wrong rules: plain short clauses such as "Only the landlord keeps the signed lease." share too few words with the rule notes. This is the main finding to discuss: the tool serves lease-style wording better than everyday wording.
+- The keyword baseline looks accurate here but never abstains (0/15 no-rule clauses refused, 15/15 flagged), so it is not a safe tool; the AI-style version is only better because of the safeguard, and the safeguard is the part with the weakest evidence.
+- Cause of the false flags on U09 (laundry hours), U11 (quiet hours) and C02: bare numbers and the letters of "a.m." / "p.m." count as matched words, so a clause with times looks like the entry rule (N1, which mentions 8 a.m. to 8 p.m.). The Test 1 revision did not remove this.
+- C02 (a compliant entry clause) is flagged, as expected: the tool matches the TOPIC, not compliance.
+- Not fixed here, because a further change would need another fresh set. Planned next actions: ignore single letters and bare numbers when counting matched words; add short plain-language phrasing to the rule notes (e.g. "keeps the only signed copy"); then write NEW fresh clauses and re-test, reporting anything that gets worse.
+- The fresh clauses were written before the revision but by the same author who wrote the rule notes, so they probably share vocabulary with the notes. Real leases will be harder.

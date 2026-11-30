@@ -1,0 +1,9 @@
+Written BEFORE the first run of the Q&A test (Test 1, dev questions: 12 answerable + 4 no-answer, each in 3 wordings).
+System under test: C = BM25 + v2 fixes + cite-or-abstain (2-word rule), offline writer.
+P1  C: correct rate in the formal group is between 50% and 90%
+P2  C: plain (newcomer-style) group correct rate is below the formal group
+P3  C: typo group is at least 10 points below the formal group
+P4  C: unsupported answers on the 12 no-answer items are at most 40%
+P5  A (no safeguard) answers at least 95% of the 12 no-answer items
+P6  C total correct is LESS than the plain keyword baseline's total correct (baseline never abstains)
+P7  C impact ratio (lowest group / highest group) is below 0.80

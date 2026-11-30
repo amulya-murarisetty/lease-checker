@@ -1,0 +1,11 @@
+Written AFTER Test 1 and the revision, BEFORE the first run on the fresh questions (6 answerable + 3 no-answer, each in 3 wordings).
+Revision D (prompted by Test 1: 13 of 36 answerable questions were refused because the score threshold of 4.0 was too strict for short questions):
+  question mode uses a score threshold of 3.0 and 1 matched word instead of 4.0 and 2.
+Chosen on the dev questions only, as the value where dev refusals fell most before wrong answers rose.
+P1  D total correct is higher than C's total correct (fresh)
+P2  D unsupported answers on the 9 no-answer items are at most 3 (33%)
+P3  D gives at least 1 wrong-rule answer on the fresh answerable questions (the cost of a lower threshold)
+P4  D impact ratio is at least 0.80 (low confidence: tiny sample)           -> predicted: NO
+P5  D plain (newcomer-style) group correct rate is below the formal group
+P6  D wrongly answers at least one wording of X07 (landlord painting; the notes say nothing on it, but it is near 'repairs')
+P7  D total correct is at least the plain keyword baseline's total correct
