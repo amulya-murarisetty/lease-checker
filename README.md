@@ -1,5 +1,8 @@
 # LeaseLens: public website (MAI105 Responsible AI project)
 
+## Dashboard:
+https://lease-checker.onrender.com/
+
 Plain-language Ontario tenant rules, each linked to the official page. Ask a question, check a lease, check a rent-increase date.
 Information only, not legal advice.
 
